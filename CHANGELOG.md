@@ -1,0 +1,9 @@
+# Changelog
+## 0.2.13 (checkpoint toward 0.3.0)
+- Daily picks: always three distinct, equal turns, local date; three static cards replace the carousel.
+- "All plugins" opens unfiltered; ranges, topics and search now combine; filters reset between tabs.
+- Home shows the top 12.
+- Install is reported as done only after listInstalled shows the new version.
+- My Plugins shows installed version and update status.
+- Logos try every image field; screenshots are not cropped.
+- Catalog fetch no longer waits for the installed list.

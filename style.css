@@ -133,3 +133,4 @@ section{margin-bottom:42px}
 #plugin-center .topic-filter-panel .tag-filters{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}
 #plugin-center .topic-filter-panel .tag-chip{text-align:start!important;white-space:nowrap!important}
 @media(max-width:560px){#plugin-center .topic-filter-panel .tag-filters{grid-template-columns:1fr!important}}
+.detail-gallery img{object-fit:contain;height:auto}

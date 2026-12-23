@@ -1,0 +1,3 @@
+*.otzplugin
+*.zip
+__pycache__/
