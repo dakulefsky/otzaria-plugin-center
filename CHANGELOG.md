@@ -1,4 +1,7 @@
 # Changelog
+## 0.2.20
+- "New" also checks first-seen dates from snapshots.
+- Trending says when nothing is rising.
 ## 0.2.19
 - 30-day trending with a week/month switch; weekly ranking rewards acceleration.
 - Update All, one confirmation at a time, stopping at the first unverified update.

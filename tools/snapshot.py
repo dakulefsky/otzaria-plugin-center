@@ -7,6 +7,10 @@ if not counts:
     raise SystemExit('no counts in catalog, not saving')
 data = json.load(open('data/downloads.json'))
 snaps = data['snapshots']
-snaps[datetime.datetime.now(datetime.timezone.utc).date().isoformat()] = counts
+today = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
+snaps[today] = counts
+first = data.setdefault('firstSeen', {})  # never pruned
+for i in counts:
+    first.setdefault(i, today)
 data['snapshots'] = {d: snaps[d] for d in sorted(snaps)[-45:]}
 json.dump(data, open('data/downloads.json', 'w'), separators=(',', ':'))
