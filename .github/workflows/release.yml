@@ -1,0 +1,26 @@
+name: Publish to Otzaria
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+permissions:
+  contents: read
+concurrency:
+  group: otzaria-publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check release version
+        run: |
+          node -e 'const v=require("./manifest.json").version; if(process.env.GITHUB_REF_TYPE==="tag" && process.env.GITHUB_REF_NAME!=="v"+v) process.exit(1)'
+      - run: node --test tests/logic.test.js
+      - uses: Otzaria/otzaria-plugin-validator@v1
+        with:
+          build: 'true'
+          publish: 'true'
+          otzaria-user: ${{ secrets.OTZARIA_USER }}
+          otzaria-password: ${{ secrets.OTZARIA_PASSWORD }}
