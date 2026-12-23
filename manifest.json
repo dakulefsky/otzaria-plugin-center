@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "com.dakulefsky.plugin-center",
+  "name": "מרכז התוספים",
+  "version": "0.2.12",
+  "description": "חנות תוספים משופרת לאוצריא",
+  "author": "Avi Kulefsky",
+  "entrypoint": "index.html",
+  "minAppVersion": "0.9.98.1",
+  "sdkVersion": "1.x",
+  "permissions": [
+    "network.access",
+    "plugin.storage.read",
+    "plugin.storage.write"
+  ],
+  "network": {
+    "enabled": true,
+    "required": false,
+    "allowlist": [
+      "https://otzaria.org"
+    ]
+  },
+  "contributes": {
+    "toolTab": {
+      "title": "מרכז התוספים",
+      "iconName": "store_microsoft_24_regular",
+      "defaultPinned": true
+    }
+  },
+  "stability": "experimental"
+}
