@@ -7,5 +7,5 @@ with sync_playwright() as p:
     g.goto(pathlib.Path('index.html').resolve().as_uri());g.wait_for_timeout(700)
     g.fill('#search','לימוד');g.fill('#search','למוד שס');g.wait_for_timeout(300);print('niqqud search',g.locator('.plugin-card').count())
     g.locator('.plugin-card h3').click();d=g.locator('[role=dialog] .action-button')
-    print('offline claim',g.locator('text=פועל גם ללא חיבור').count());d.click();print('busy',d.is_disabled());g.wait_for_timeout(5600);print('released',d.is_enabled())
+    print('offline claim',g.locator('text=פועל גם ללא חיבור').count());d.click();print("busy",d.is_disabled(),"focus in dialog",g.evaluate("!!document.activeElement.closest('[role=dialog]')"));g.wait_for_timeout(5600);print('released',d.is_enabled())
     g.keyboard.press('Escape');print('focus back',g.evaluate("document.activeElement.dataset.id"),errs);b.close()

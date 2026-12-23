@@ -1,4 +1,7 @@
 # Changelog
+## 0.2.17
+- My Plugins no longer crashes on an empty entry in the installed list.
+- Focus stays inside the preview while its install button updates.
 ## 0.2.16
 - Search ignores niqqud and quote marks.
 - A canceled install frees the button after 5s; an open preview updates its button.
