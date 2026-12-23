@@ -2,6 +2,7 @@
 Test: `node --test tests/logic.test.js`, `python3 tests/smoke.py` (mocked Otzaria, not real integration).
 Package: `zip -r plugin-center.otzplugin manifest.json index.html app.js style.css`
 ## Open
-- manifest.json declares no plugin list/install permission. Take exact names from API_REFERENCE.md.
+- Trending needs a public repo and daily Action runs; 7-day only (no 30-day or acceleration).
+- listInstalled item fields are unverified.
 - Verify requestInstall parameters, catalog manifestId/originalDate, and image hosts against live data.
-- Not built: trending snapshots, update all, compatibility/disabled states, redesign, CI, official validator run.
+- Not built: 30-day trending, update all, compatibility/disabled states, redesign, CI, official validator run.

@@ -1,4 +1,7 @@
 # Changelog
+## 0.2.14
+- Added app.info.read (needed for app.getInfo and plugin.listInstalled).
+- Trending section from daily download snapshots; raw.githubusercontent.com added to the allowlist.
 ## 0.2.13 (checkpoint toward 0.3.0)
 - Daily picks: always three distinct, equal turns, local date; three static cards replace the carousel.
 - "All plugins" opens unfiltered; ranges, topics and search now combine; filters reset between tabs.

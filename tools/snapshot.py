@@ -1,0 +1,12 @@
+"""Append today's lifetime download counts; keep 35 days."""
+import json, datetime, urllib.request
+req = urllib.request.Request('https://otzaria.org/api/plugins', headers={'User-Agent': 'plugin-center-snapshot'})
+cat = json.load(urllib.request.urlopen(req, timeout=60))
+counts = {p['id']: p['downloadCount'] for p in cat if isinstance(p.get('downloadCount'), int)}
+if not counts:
+    raise SystemExit('no counts in catalog, not saving')
+data = json.load(open('data/downloads.json'))
+snaps = data['snapshots']
+snaps[datetime.datetime.now(datetime.timezone.utc).date().isoformat()] = counts
+data['snapshots'] = {d: snaps[d] for d in sorted(snaps)[-35:]}
+json.dump(data, open('data/downloads.json', 'w'), separators=(',', ':'))
