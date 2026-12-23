@@ -1,4 +1,4 @@
-"""Append today's lifetime download counts; keep 35 days."""
+"""Append today's lifetime download counts; keep 45 days."""
 import json, datetime, urllib.request
 req = urllib.request.Request('https://otzaria.org/api/plugins', headers={'User-Agent': 'plugin-center-snapshot'})
 cat = json.load(urllib.request.urlopen(req, timeout=60))
@@ -8,5 +8,5 @@ if not counts:
 data = json.load(open('data/downloads.json'))
 snaps = data['snapshots']
 snaps[datetime.datetime.now(datetime.timezone.utc).date().isoformat()] = counts
-data['snapshots'] = {d: snaps[d] for d in sorted(snaps)[-35:]}
+data['snapshots'] = {d: snaps[d] for d in sorted(snaps)[-45:]}
 json.dump(data, open('data/downloads.json', 'w'), separators=(',', ':'))
