@@ -9,5 +9,5 @@ with sync_playwright() as p:
     b=p.chromium.launch()
     for name,w,th,tab in [('wide',1200,'','home'),('dark',420,dark,'installed')]:
         g=b.new_page(viewport={"width":w,"height":900});errs=[];g.on('pageerror',lambda e:errs.append(str(e)));g.add_init_script(th+mock)
-        g.goto(pathlib.Path('index.html').resolve().as_uri());g.wait_for_timeout(700);g.click(f'[data-mode={tab}]');g.wait_for_timeout(200);g.screenshot(path=f'/tmp/{name}.png');print(name,g.locator('h2').all_inner_texts(),errs)
+        g.goto(pathlib.Path('index.html').resolve().as_uri());g.wait_for_timeout(700);g.click(f'[data-mode={tab}]');g.wait_for_timeout(200);g.wait_for_timeout(6200);g.screenshot(path=f'/tmp/{name}.png',full_page=True);print(name,g.locator('h2').all_inner_texts(),errs)
     b.close()

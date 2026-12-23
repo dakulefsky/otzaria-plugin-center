@@ -1,4 +1,16 @@
 # Changelog
+## 0.2.20
+- "New" also checks first-seen dates from snapshots.
+- Trending says when nothing is rising.
+## 0.2.19
+- 30-day trending with a week/month switch; weekly ranking rewards acceleration.
+- Update All, one confirmation at a time, stopping at the first unverified update.
+- Compact popular list and shorter cards.
+## 0.2.18
+- Cards open the preview directly; the separate preview button is gone.
+- Popular is a compact numbered list.
+- Messages appear at the bottom of the screen; loading state; clear button on empty results.
+- Topic filter removed from the home page (still under All plugins).
 ## 0.2.17
 - My Plugins no longer crashes on an empty entry in the installed list.
 - Focus stays inside the preview while its install button updates.
