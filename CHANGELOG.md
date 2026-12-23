@@ -1,4 +1,9 @@
 # Changelog
+## 0.2.15
+- My Plugins lists updates first.
+- Focus and scroll survive background refreshes.
+- Fixed clipped home tab in narrow windows and the unstyled preview button; shorter header.
+- Added build workflow; no 60s wait when an install cannot be verified.
 ## 0.2.14
 - Added app.info.read (needed for app.getInfo and plugin.listInstalled).
 - Trending section from daily download snapshots; raw.githubusercontent.com added to the allowlist.

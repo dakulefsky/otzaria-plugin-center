@@ -134,3 +134,9 @@ section{margin-bottom:42px}
 #plugin-center .topic-filter-panel .tag-chip{text-align:start!important;white-space:nowrap!important}
 @media(max-width:560px){#plugin-center .topic-filter-panel .tag-filters{grid-template-columns:1fr!important}}
 .detail-gallery img{object-fit:contain;height:auto}
+/* 0.2.15: compact header, tabs never clip, one preview-button style everywhere */
+header{padding-block:10px 6px}header .topline,header .search-wrap{margin-bottom:8px}header #search{min-height:38px;height:38px}
+#nav{display:flex;gap:4px;overflow-x:auto;margin:0}#nav button{flex:1 0 auto;min-height:34px;padding:4px 10px}
+@media(min-width:760px){#nav button{flex:0 0 auto}}
+#content .detail-link{background:transparent;color:var(--fg);border:1px solid var(--line);border-radius:6px}
+#content section{margin-block:14px}#content .tile{min-height:0}
