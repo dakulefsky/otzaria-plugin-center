@@ -1,4 +1,9 @@
 # Changelog
+## 0.2.16
+- Search ignores niqqud and quote marks.
+- A canceled install frees the button after 5s; an open preview updates its button.
+- Focus returns to the card after closing a preview.
+- No offline claim without catalog data; a selected topic can always be cleared; clearer empty My Plugins.
 ## 0.2.15
 - My Plugins lists updates first.
 - Focus and scroll survive background refreshes.
