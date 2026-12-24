@@ -1,5 +1,6 @@
 # Changelog
 ## 0.3.0 (unreleased)
+- One install at a time; recheck installed state before and after; self-update runs last in Update All.
 - Install/update via plugin.requestInstall with result tracking; success only after listInstalled shows the version.
 - Match installed plugins by pluginUid; skip updates for development installs.
 - New uses publishedAt only. Image field `image` first.
