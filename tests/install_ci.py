@@ -5,9 +5,9 @@ from playwright.sync_api import sync_playwright, expect
 SELF = 'com.dakulefsky.plugin-center'
 def plugin(i, uid, **extra):
     return dict(id=i, pluginUid=uid, name=i, version='2.0.0', downloadUrl='/api/plugins/%s/download' % i, downloadCount=1, **extra)
-CAT = [plugin('self', SELF), plugin('a', 'u.a'), plugin('b', 'u.b'), plugin('new', 'u.new'), plugin('old', 'u.old', maxAppVersion='0.1.0')]
+CAT = [plugin('self', SELF), plugin('a', 'u.a'), plugin('b', 'u.b'), plugin('new', 'u.new'), plugin('old', 'u.old', maxAppVersion='0.1.0'), plugin('pre', 'u.pre')]
 MOCK = """const realTimeout=setTimeout;window.setTimeout=(f,ms)=>realTimeout(f,Math.min(ms||0,30));
-window.M=[['%s','1.0.0'],['u.a','1.0.0'],['u.b','1.0.0']].map(([pluginId,version])=>({pluginId,version,name:pluginId,enabled:pluginId!=='u.a',sourceType:'packaged'}));
+window.M=[['%s','1.0.0'],['u.a','1.0.0'],['u.pre','2.0.0-beta'],['u.b','1.0.0']].map(([pluginId,version])=>({pluginId,version,name:pluginId,enabled:pluginId!=='u.a',sourceType:'packaged'}));
 window.calls=[];window.outcome='success';let state='pending';
 window.Otzaria={on:(e,f)=>{if(e==='plugin.boot')realTimeout(()=>f({app:{version:'1.0.0'}}))},call:(m,a)=>{
  if(m==='network.fetchStream')return(async function*(){yield{type:'response',ok:true};yield{type:'data',body:a.url.includes('install-token')?'{"token":"t"}':a.url.includes('install-result')?JSON.stringify({status:state}):a.url.includes('downloads.json')?'{"snapshots":{}}':CAT}})();
@@ -24,6 +24,7 @@ with sync_playwright() as p:
     card = lambda i: page.locator('.plugin-card[data-id="%s"]' % i)
     status = page.locator('#status')
     expect(card('old')).to_contain_text('לא זמין לגרסה זו')
+    expect(card('pre').get_by_role('button')).to_have_count(0)
     # cancelled / failed download: no success claim, button returns
     page.evaluate("outcome='failure'")
     card('new').get_by_role('button', name='התקן').click()
