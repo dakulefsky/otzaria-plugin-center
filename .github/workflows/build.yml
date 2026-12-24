@@ -8,6 +8,9 @@ jobs:
       - run: node --check app.js
       - run: node --test tests/logic.test.js
       - run: python3 -m unittest discover -s tests -p 'test_snapshot.py'
+      - run: python3 -m pip install playwright==1.51.0
+      - run: python3 -m playwright install --with-deps chromium
+      - run: python3 tests/browser_ci.py
       - run: zip plugin-center.otzplugin manifest.json index.html app.js style.css
       - uses: actions/upload-artifact@v4
         with: {name: plugin-center, path: plugin-center.otzplugin}
