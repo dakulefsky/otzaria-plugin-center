@@ -1,5 +1,5 @@
 """One catalog request per UTC day; keep 45 days. A failed run never touches saved data."""
-import json, datetime, urllib.request, urllib.error
+import json, datetime, urllib.request, urllib.error, os, tempfile
 
 def main(path='data/downloads.json', opener=None, today=None):
     today = today or datetime.datetime.now(datetime.timezone.utc).date().isoformat()
@@ -14,7 +14,9 @@ def main(path='data/downloads.json', opener=None, today=None):
         if e.code == 503:
             return 'site closed (503), day skipped'
         raise
-    counts = {p['id']: p['downloadCount'] for p in cat if isinstance(p.get('downloadCount'), int)}
+    if not isinstance(cat, list):
+        raise ValueError('invalid catalog response')
+    counts = {p['id']: p['downloadCount'] for p in cat if isinstance(p, dict) and isinstance(p.get('id'), str) and p['id'] and type(p.get('downloadCount')) is int and p['downloadCount'] >= 0}
     if not counts:
         raise SystemExit('no counts in catalog, not saving')
     snaps = data['snapshots']
@@ -23,8 +25,14 @@ def main(path='data/downloads.json', opener=None, today=None):
     for i in counts:
         first.setdefault(i, today)
     data['snapshots'] = {d: snaps[d] for d in sorted(snaps)[-45:]}
-    with open(path, 'w') as f:
-        json.dump(data, f, separators=(',', ':'))
+    fd, tmp = tempfile.mkstemp(dir=os.path.dirname(os.path.abspath(path)))
+    try:
+        with os.fdopen(fd, 'w') as f:
+            json.dump(data, f, separators=(',', ':'))
+        os.replace(tmp, path)
+    finally:
+        if os.path.exists(tmp):
+            os.unlink(tmp)
     return 'saved %d' % len(counts)
 
 if __name__ == '__main__':
