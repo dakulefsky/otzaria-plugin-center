@@ -63,7 +63,7 @@ if(typeof document!=='undefined'){
    let token=null;try{token=(await api(`${BASE}/api/plugins/${encodeURIComponent(plugin.id)}/install-token`,'POST')).token||null}catch{}
    const r=await call('plugin.requestInstall',{url,...(token?{token,callback:`${BASE}/api/plugins/install-result`}:{})});
    if(r?.success!==true||r.data!==true)throw Error(r?.error?.message||'אוצריא דחתה את הבקשה');
-   setStatus('הבקשה נשלחה. יש לאשר בחלון ההתקנה של אוצריא.');
+   setStatus('הבקשה נשלחה לאוצריא. אם יוצג חלון אישור, אשרו אותו.');
    for(let i=0,max=token?100:40;i<max;i++){
     await new Promise(res=>setTimeout(res,3000));await loadInstalled();
     if(done())return ok();
