@@ -10,7 +10,7 @@ for day in range(0,60):
     datetime.datetime=D
     cat=[{"id":"big","downloadCount":9000+day*20},{"id":"rising","downloadCount":100+day*25},{"id":"flat","downloadCount":500}]
     urllib.request.urlopen=lambda *a,**k:io.BytesIO(json.dumps(cat).encode())
-    runpy.run_path(str(root/'tools/snapshot.py'))
+    runpy.run_path(str(root/'tools/snapshot.py'),run_name='__main__')
 data=json.loads((tmp/'data/downloads.json').read_text())
 js="const {trending}=require(%s),d=%s,items=['big','rising','flat'].map(id=>({id})),t=Math.floor(Date.parse(Object.keys(d.snapshots).sort().pop())/86400000);console.log(JSON.stringify([7,30].map(w=>trending(items,d,t,w).map(p=>p.id))))"%(json.dumps(str(root/'app.js')),json.dumps(data))
 print('days kept',len(data['snapshots']),'firstSeen',len(data['firstSeen']),subprocess.check_output(['node','-e',js],text=True).strip())

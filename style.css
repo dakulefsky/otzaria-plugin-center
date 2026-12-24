@@ -158,3 +158,8 @@ header{padding-block:10px 6px}header .topline,header .search-wrap{margin-bottom:
 #plugin-center #content .ranked .actions{margin:0!important;padding:0!important;border:0;flex:0 0 auto;width:auto}
 #plugin-center #content .ranked .tile-top{display:flex;gap:10px;flex:1 1 0!important;width:auto}
 #plugin-center #content .ranked .tile .actions{width:auto!important;flex:0 0 auto!important;margin:0!important;padding:0!important}
+
+@media (max-width:420px){#nav{flex-wrap:wrap}}
+.ranked{display:flex;flex-direction:column;counter-reset:rank}
+.ranked>.plugin-card{counter-increment:rank;width:auto}
+.ranked>.plugin-card::before{content:counter(rank);min-width:1.6em;font-weight:700;color:var(--muted)}

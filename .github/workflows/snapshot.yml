@@ -1,9 +1,10 @@
 name: Download snapshot
 on:
-  schedule: [{cron: '17 9 * * *'}]
+  schedule: [{cron: '17 19 * * *'}]
   workflow_dispatch:
 permissions:
   contents: write
+concurrency: {group: snapshot}
 jobs:
   snapshot:
     runs-on: ubuntu-latest
@@ -14,4 +15,4 @@ jobs:
           git config user.name github-actions
           git config user.email github-actions@users.noreply.github.com
           git add data/downloads.json
-          git diff --cached --quiet || (git commit -m "Daily download snapshot" && git push)
+          git diff --cached --quiet || (git commit -m "Daily download snapshot" && git pull --rebase && git push)

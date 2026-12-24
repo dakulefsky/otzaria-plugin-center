@@ -1,4 +1,12 @@
 # Changelog
+## 0.3.0 (unreleased)
+- Install/update via plugin.requestInstall with result tracking; success only after listInstalled shows the version.
+- Match installed plugins by pluginUid; skip updates for development installs.
+- New uses publishedAt only. Image field `image` first.
+- Popular: top 3 on home, vertical top 12 in tab.
+- Snapshot: 19:17 UTC, one request per day, 503 skips the day.
+- Platform filtering, compatible version in preview, Hebrew status, recently updated filter, clear filters, narrow nav, rebase before snapshot push.
+
 ## 0.2.20
 - "New" also checks first-seen dates from snapshots.
 - Trending says when nothing is rising.
