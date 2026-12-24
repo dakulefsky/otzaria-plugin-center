@@ -1,5 +1,5 @@
 """One catalog request per UTC day; keep 45 days. A failed run never touches saved data."""
-import json, datetime, urllib.request, urllib.error, os, tempfile
+import json, datetime, urllib.request, urllib.error, os, sys, tempfile
 
 def main(path='data/downloads.json', opener=None, today=None):
     today = today or datetime.datetime.now(datetime.timezone.utc).date().isoformat()
@@ -16,7 +16,7 @@ def main(path='data/downloads.json', opener=None, today=None):
         raise
     if not isinstance(cat, list):
         raise ValueError('invalid catalog response')
-    counts = {p['id']: p['downloadCount'] for p in cat if isinstance(p, dict) and isinstance(p.get('id'), str) and p['id'] and type(p.get('downloadCount')) is int and p['downloadCount'] >= 0}
+    counts = {str(p['id']): p['downloadCount'] for p in cat if isinstance(p, dict) and type(p.get('id')) in (str, int) and p['id'] != '' and type(p.get('downloadCount')) is int and p['downloadCount'] >= 0}
     if not counts:
         raise SystemExit('no counts in catalog, not saving')
     snaps = data['snapshots']
@@ -36,4 +36,9 @@ def main(path='data/downloads.json', opener=None, today=None):
     return 'saved %d' % len(counts)
 
 if __name__ == '__main__':
-    print(main())
+    try:
+        print(main())
+    except (Exception, SystemExit) as e:
+        message = (' '.join(str(e).split())[:300]).replace('%', '%25')
+        print('::error title=Snapshot failed::%s: %s' % (type(e).__name__, message), file=sys.stderr)
+        raise

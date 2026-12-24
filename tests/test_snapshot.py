@@ -19,6 +19,10 @@ class SnapshotTests(unittest.TestCase):
         data = json.loads(self.path.read_text())
         self.assertEqual(data['snapshots']['2026-12-24'], {'ok':12})
         self.assertEqual(data['firstSeen'], {'ok':'2026-12-24'})
+    def test_numeric_ids(self):
+        self.run_catalog([{'id':123,'downloadCount':12}, {'id':0,'downloadCount':5}, {'id':True,'downloadCount':8}])
+        data = json.loads(self.path.read_text())
+        self.assertEqual(data['snapshots']['2026-12-24'], {'123':12,'0':5})
     def test_saved_day_no_network(self):
         self.run_catalog([{'id':'ok','downloadCount':12}])
         def fail(*a, **kw):
