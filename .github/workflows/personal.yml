@@ -2,7 +2,7 @@ name: Personal plugin releases
 on:
   push:
     branches: [main]
-    paths: [manifest.json, app.js, index.html, style.css, '.github/workflows/personal.yml']
+    paths: [manifest.json, app.js, index.html, style.css, '.github/workflows/personal.yml', 'tools/personal-updater.js']
   workflow_dispatch:
 permissions:
   contents: write
@@ -27,7 +27,19 @@ jobs:
         run: |
           version=$(node -p 'require("./manifest.json").version')
           tag="personal-v${version}-${GITHUB_SHA:0:12}"
-          zip plugin-center.otzplugin manifest.json index.html app.js style.css
+          sed "s/__PERSONAL_TAG__/$tag/g" tools/personal-updater.js > personal-updater.js
+          node --check personal-updater.js
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p = Path('manifest.json')
+          m = json.loads(p.read_text())
+          m['network']['allowlist'].append('https://api.github.com')
+          p.write_text(json.dumps(m, ensure_ascii=False, indent=2))
+          p = Path('index.html')
+          p.write_text(p.read_text().replace('</body>', '<script src="personal-updater.js"></script></body>'))
+          PY
+          zip plugin-center.otzplugin manifest.json index.html app.js style.css personal-updater.js
           sha256sum plugin-center.otzplugin > plugin-center.otzplugin.sha256
           if gh release view "$tag" >/dev/null 2>&1; then
             echo "Release already exists"
